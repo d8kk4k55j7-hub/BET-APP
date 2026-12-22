@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Football Predictions</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: auto; padding: 16px; }
+    .match { border: 1px solid #ccc; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <h1>My Predictions</h1>
+  <div id="list"></div>
+
+  <script>
+    // Add your picks here (these are samples)
+    const picks = [
+      { match: "Arsenal vs Chelsea", date: "26 Dec", pick: "Arsenal win", result: "Pending" },
+      { match: "Barcelona vs Sevilla", date: "27 Dec", pick: "Over 2.5 goals", result: "Pending" },
+    ];
+
+    document.getElementById("list").innerHTML = picks.map(p => `
+      <div class="match">
+        <b>${p.match}</b><br>
+        ${p.date}<br>
+        Pick: ${p.pick}<br>
+        Result: ${p.result}
+      </div>`).join("");
+  </script>
+</body>
+</html>
