@@ -3,18 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Football Predictions</title>
+  <title>TuneeePicks</title>
   <style>
-    body { font-family: sans-serif; max-width: 500px; margin: auto; padding: 16px; }
-    .match { border: 1px solid #ccc; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+    body { font-family: sans-serif; background: #0b0b0b; color: #eee; max-width: 500px; margin: auto; padding: 16px; }
+    h1 { color: #d4af37; text-align: center; }
+    .match { background: #161616; border: 1px solid #d4af37; border-radius: 12px; padding: 14px; margin-bottom: 12px; line-height: 1.6; }
+    .pick { color: #d4af37; font-weight: bold; }
+    .Pending { color: #aaa; }
+    .Won { color: #3ddc84; }
+    .Lost { color: #ff5c5c; }
   </style>
 </head>
 <body>
-  <h1>My Predictions</h1>
+  <h1>TuneeePicks ⚽</h1>
   <div id="list"></div>
 
   <script>
-    // Add your picks here (these are samples)
+    // result must be "Pending", "Won" or "Lost"
     const picks = [
       { match: "Arsenal vs Chelsea", date: "26 Dec", pick: "Arsenal win", result: "Pending" },
       { match: "Barcelona vs Sevilla", date: "27 Dec", pick: "Over 2.5 goals", result: "Pending" },
@@ -24,8 +29,8 @@
       <div class="match">
         <b>${p.match}</b><br>
         ${p.date}<br>
-        Pick: ${p.pick}<br>
-        Result: ${p.result}
+        <span class="pick">Pick: ${p.pick}</span><br>
+        <span class="${p.result}">${p.result}</span>
       </div>`).join("");
   </script>
 </body>
