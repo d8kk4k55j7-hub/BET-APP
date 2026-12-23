@@ -23,6 +23,23 @@
     footer { text-align: center; color: #888; font-size: 12px; margin-top: 24px; }
   </style>
 </head>
+<h2 style="color:#d4af37">Upcoming Matches</h2>
+<div id="fixtures">Loading...</div>
+<script>
+  fetch("fixtures.json", { cache: "no-store" })
+    .then(r => r.json())
+    .then(data => {
+      const next = data.matches
+        .filter(m => ["SCHEDULED", "TIMED"].includes(m.status) && new Date(m.utcDate) > new Date())
+        .slice(0, 30);
+      document.getElementById("fixtures").innerHTML = next.map(m => `
+        <div class="ticket">
+          <div class="label">${m.competition.name} • ${new Date(m.utcDate).toLocaleString("en-GB", { timeZone: "Africa/Lagos", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</div>
+          <div class="teams">${m.homeTeam.shortName || "TBD"} vs ${m.awayTeam.shortName || "TBD"}</div>
+        </div>`).join("") || "No upcoming matches right now.";
+    })
+    .catch(() => document.getElementById("fixtures").textContent = "Could not load matches.");
+</script>
 <body>
   <header>
     <h1>TuneeePicks</h1>
