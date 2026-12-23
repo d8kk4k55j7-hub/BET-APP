@@ -5,39 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TuneeePicks</title>
   <style>
-    body { font-family: sans-serif; background: #0b0b0b; color: #eee; max-width: 500px; margin: auto; padding: 16px; }
-    h1 { color: #d4af37; text-align: center; }
-    #record { text-align: center; }
-    .match { background: #161616; border: 1px solid #d4af37; border-radius: 12px; padding: 14px; margin-bottom: 12px; line-height: 1.6; }
-    .pick { color: #d4af37; font-weight: bold; }
-    .Pending { color: #aaa; }
-    .Won { color: #3ddc84; }
-    .Lost { color: #ff5c5c; }
+    body { font-family: sans-serif; background: radial-gradient(circle at top, #2a2208, #0b0b0b 60%) fixed #0b0b0b; color: #eee; max-width: 500px; margin: auto; padding: 16px; }
+    header { text-align: center; padding: 20px 0; }
+    h1 { margin: 0; font-size: 40px; font-style: italic; color: #d4af37; text-shadow: 0 0 18px #d4af3788; }
+    header p { color: #aaa; letter-spacing: 3px; font-size: 11px; }
+    .stats { display: flex; gap: 8px; margin-bottom: 18px; }
+    .stats div { flex: 1; background: #151515; border-radius: 10px; padding: 10px; text-align: center; font-size: 12px; color: #aaa; }
+    .stats b { display: block; font-size: 22px; color: #d4af37; }
+    .ticket { background: #161616; border-left: 5px solid #d4af37; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+    .top { background: linear-gradient(135deg, #f7e08a, #b8901f); color: #111; border: 0; }
+    .label { font-size: 11px; letter-spacing: 2px; opacity: .7; }
+    .teams { font-size: 19px; font-weight: bold; margin: 8px 0; }
+    .bottom { display: flex; justify-content: space-between; border-top: 1px dashed #8886; padding-top: 10px; }
+    .badge { border-radius: 20px; padding: 2px 10px; font-size: 12px; background: #333; color: #eee; }
+    .Won { background: #1f8f4e; }
+    .Lost { background: #b83232; }
+    footer { text-align: center; color: #888; font-size: 12px; margin-top: 24px; }
   </style>
 </head>
 <body>
-  <h1>TuneeePicks ⚽</h1>
-  <p id="record"></p>
+  <header>
+    <h1>TuneeePicks</h1>
+    <p>NO NOISE. JUST PICKS.</p>
+  </header>
+  <div class="stats" id="stats"></div>
   <div id="list"></div>
-<p style="text-align:center; color:#888; font-size:12px">🔞 18+ only. These picks na opinion, no win dey guaranteed. Bet responsibly; no stake money you no fit lose.</p>
+  <footer>🔞 18+ only. No win is guaranteed. Bet responsibly.</footer>
+
   <script>
     // result must be "Pending", "Won" or "Lost"
     const picks = [
-      { match: "Arsenal vs Chelsea", date: "26 Dec", pick: "Arsenal win", result: "Pending" },
-      { match: "Barcelona vs Sevilla", date: "27 Dec", pick: "Over 2.5 goals", result: "Pending" },
+      { match: "Al nassr vs Al Ahli", date: "23 Dec 2026", pick: "Al nassr to win the final", result: "Pending" },
+      { match: "Hull city vs Liverpool", date: "26 Dec", pick: "Liverpool to win", result: "Pending" },
+      { match: "Newscastle united vs Manchester city", date: "26 dec", pick: "DRAW", result: "Pending"},
+      { match: "Crystal palace vs Arsenal", date: "27 Dec", pick: "Arsenal to win", result: "Pending"},
     ];
-
-    document.getElementById("list").innerHTML = picks.map(p => `
-      <div class="match">
-        <b>${p.match}</b><br>
-        ${p.date}<br>
-        <span class="pick">Pick: ${p.pick}</span><br>
-        <span class="${p.result}">${p.result}</span>
-      </div>`).join("");
 
     const won = picks.filter(p => p.result === "Won").length;
     const lost = picks.filter(p => p.result === "Lost").length;
-    document.getElementById("record").textContent = `✅ Won: ${won}   ❌ Lost: ${lost}`;
+    const rate = won + lost ? Math.round(won / (won + lost) * 100) + "%" : "-";
+
+    document.getElementById("stats").innerHTML =
+      `<div><b>${won}</b>Won</div><div><b>${lost}</b>Lost</div><div><b>${rate}</b>Win rate</div>`;
+
+    const top = picks.find(p => p.result === "Pending");
+
+    document.getElementById("list").innerHTML = picks.map(p => `
+      <div class="ticket ${p === top ? "top" : ""}">
+        <div class="label">${p === top ? "🔥 TOP PICK • " : ""}${p.date}</div>
+        <div class="teams">${p.match}</div>
+        <div class="bottom">
+          <b>${p.pick}</b>
+          <span class="badge ${p.result}">${p.result}</span>
+        </div>
+      </div>`).join("");
   </script>
 </body>
 </html>
