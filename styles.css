@@ -1,0 +1,225 @@
+:root {
+  --bg: #090a0b;
+  --panel: #111316;
+  --panel-2: #15171a;
+  --panel-hover: #1a1d20;
+  --line: #25282c;
+  --text: #f4f5f6;
+  --muted: #8d9298;
+  --lime: #b7df55;
+  --lime-bright: #c7ed64;
+  --blue: #5d90ff;
+  --violet: #9c79eb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, a { font: inherit; }
+button { cursor: pointer; }
+
+.app-shell { min-height: 100vh; display: grid; grid-template-columns: 232px 1fr; }
+
+.sidebar {
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 18px 20px;
+  border-right: 1px solid #1d2023;
+  background: #0d0f11;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 12px 43px;
+  color: var(--text);
+  text-decoration: none;
+  font: 800 16px "Manrope", sans-serif;
+  letter-spacing: 2.3px;
+}
+
+.brand-mark { display: grid; grid-template-columns: repeat(3, 5px); align-items: end; gap: 3px; height: 24px; transform: skew(-14deg); }
+.brand-mark span { display: block; background: var(--lime); border-radius: 2px 2px 1px 1px; }
+.brand-mark span:nth-child(1) { height: 14px; }
+.brand-mark span:nth-child(2) { height: 21px; }
+.brand-mark span:nth-child(3) { height: 17px; }
+
+.main-nav { display: flex; flex-direction: column; gap: 5px; }
+.nav-item {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 13px;
+  border-radius: 9px;
+  color: #92979d;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: .2s ease;
+}
+.nav-item svg { width: 19px; height: 19px; fill: currentColor; }
+.nav-item:hover { background: #16191b; color: #dfe2e4; }
+.nav-item.active { background: #1a1d1f; color: var(--text); }
+.nav-item.active svg { fill: var(--lime); }
+.nav-count { margin-left: auto; min-width: 24px; height: 24px; display: grid; place-items: center; border-radius: 7px; background: #2a2e31; color: #bdc1c4; font-size: 12px; }
+
+.sidebar-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+.balance-card { display: flex; align-items: center; justify-content: space-between; padding: 15px 13px 12px; border: 1px solid var(--line); border-radius: 10px; background: #121416; }
+.balance-card div { display: flex; flex-direction: column; gap: 5px; }
+.balance-card span { color: var(--muted); font-size: 11px; }
+.balance-card strong { font: 700 15px "Manrope", sans-serif; }
+.icon-button { width: 28px; height: 28px; border: 0; background: transparent; color: #70757a; letter-spacing: 1px; }
+.deposit-button { height: 43px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; border: 0; border-radius: 8px; background: var(--lime); color: #15170e; font-weight: 800; }
+.deposit-button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+.main-content { min-width: 0; padding: 0 34px 34px; }
+.topbar { height: 112px; display: flex; align-items: center; border-bottom: 1px solid #1c1f22; }
+.page-title { display: flex; flex-direction: column; }
+.page-title span { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+.page-title h1 { margin: 0; font: 800 26px "Manrope", sans-serif; letter-spacing: -.7px; }
+.topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.search-button, .notification-button, .mobile-menu { width: 41px; height: 41px; display: grid; place-items: center; border: 1px solid #24282b; border-radius: 50%; background: #121416; color: #aeb2b6; }
+.search-button svg, .notification-button svg, .mobile-menu svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.notification-button { position: relative; }
+.notification-dot { position: absolute; right: 8px; top: 8px; width: 6px; height: 6px; border: 2px solid #121416; border-radius: 50%; background: #ff6b57; }
+.avatar { width: 41px; height: 41px; margin-left: 7px; border: 0; border-radius: 50%; background: #c6d6ed; color: #344156; font-size: 12px; font-weight: 800; }
+.mobile-menu { display: none; margin-right: 12px; }
+
+.summary-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 24px 0; }
+.summary-card { min-height: 88px; display: grid; grid-template-columns: 46px 1fr auto; align-items: center; gap: 13px; padding: 16px; border: 1px solid #222529; border-radius: 11px; background: var(--panel); }
+.summary-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 9px; }
+.summary-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.summary-icon.lime { background: rgba(183,223,85,.11); color: var(--lime); }
+.summary-icon.blue { background: rgba(93,144,255,.11); color: var(--blue); }
+.summary-icon.violet { background: rgba(156,121,235,.11); color: var(--violet); }
+.summary-card div:nth-child(2) { display: flex; flex-direction: column; gap: 3px; }
+.summary-card div:nth-child(2) span { color: var(--muted); font-size: 12px; }
+.summary-card div:nth-child(2) strong { font: 700 20px "Manrope", sans-serif; }
+.trend { align-self: start; margin-top: 3px; font-size: 11px; font-weight: 700; }
+.trend.positive { color: var(--lime); }
+.trend.neutral { color: #a6aaae; }
+
+.content-grid { display: grid; grid-template-columns: minmax(520px, 1.55fr) minmax(310px, .75fr); gap: 14px; }
+.tips-panel, .performance-panel { border: 1px solid #222529; border-radius: 12px; background: var(--panel); }
+.tips-panel { padding: 20px 18px 18px; }
+.performance-panel { padding: 20px 20px 16px; }
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
+.section-header h2 { margin: 0 0 3px; font: 700 16px "Manrope", sans-serif; }
+.section-header p { margin: 0; color: var(--muted); font-size: 11px; }
+.filter-tabs { display: flex; align-items: center; padding: 3px; border: 1px solid #272a2e; border-radius: 8px; background: #0d0f11; }
+.filter-tab { height: 30px; padding: 0 11px; border: 0; border-radius: 6px; background: transparent; color: #858a90; font-size: 11px; font-weight: 700; }
+.filter-tab.active { background: #25292c; color: #f2f3f3; }
+
+.tips-list { display: flex; flex-direction: column; gap: 8px; }
+.tip-card { min-height: 82px; display: grid; grid-template-columns: 54px 1.25fr 1.3fr 58px 34px; align-items: center; gap: 12px; padding: 10px 10px 10px 12px; border: 1px solid #24272a; border-radius: 9px; background: #17191b; transition: .18s ease; }
+.tip-card:hover { transform: translateY(-1px); border-color: #303438; background: var(--panel-hover); }
+.tip-card.hidden { display: none; }
+.match-time { display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #2b2e31; }
+.match-time span { color: var(--muted); font-size: 9px; }
+.match-time strong { font-size: 12px; }
+.match-teams { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.team { display: flex; align-items: center; gap: 8px; }
+.team strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.team-logo { width: 22px; height: 22px; flex: 0 0 22px; display: grid; place-items: center; border-radius: 50%; color: white; font: 800 9px "Manrope", sans-serif; }
+.arsenal { background: #e24646; }
+.liverpool { background: #b62337; }
+.celtics { background: #1c7c53; }
+.heat { background: #ef4d4d; }
+.madrid { background: #dfe6ed; color: #6f8398; }
+.inter { background: #1d4e91; }
+.bayern { background: #cf3548; }
+.dortmund { background: #dfc02e; color: #272b22; }
+.tip-details { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.tip-details strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.league { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 9px; }
+.sport-dot { width: 6px; height: 6px; border-radius: 50%; }
+.sport-dot.football { background: var(--lime); }
+.sport-dot.basketball { background: #ff9e62; }
+.odds-block { height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 7px; background: #202326; }
+.odds-block span { color: var(--muted); font-size: 9px; }
+.odds-block strong { color: var(--lime-bright); font-size: 13px; }
+.add-bet { width: 34px; height: 34px; border: 1px solid #34383b; border-radius: 50%; background: transparent; color: #dfe2e3; font-size: 20px; line-height: 1; transition: .18s ease; }
+.add-bet:hover, .add-bet.selected { border-color: var(--lime); background: var(--lime); color: #17190f; }
+.add-bet.selected { transform: rotate(45deg); }
+
+.section-header.compact { margin-bottom: 5px; }
+.period-button { height: 31px; display: flex; align-items: center; gap: 5px; padding: 0 8px 0 10px; border: 1px solid #292c30; border-radius: 7px; background: #17191b; color: #aeb2b5; font-size: 10px; }
+.period-button svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
+.chart-summary { display: flex; flex-direction: column; gap: 3px; margin: 16px 0 8px; }
+.chart-summary strong { font: 700 22px "Manrope", sans-serif; }
+.chart-summary span { color: var(--lime); font-size: 10px; }
+.chart-summary small { color: var(--muted); }
+.chart { height: 176px; position: relative; overflow: hidden; }
+.chart-grid { position: absolute; inset: 10px 0 28px; display: flex; flex-direction: column; justify-content: space-between; }
+.chart-grid i { width: 100%; border-top: 1px dashed #292c2f; }
+.chart svg { position: absolute; left: 0; right: 0; top: 8px; width: 100%; height: 145px; overflow: visible; }
+.chart .area { fill: url(#areaFill); }
+.chart .line { fill: none; stroke: var(--lime); stroke-width: 2.2; vector-effect: non-scaling-stroke; }
+.chart-point { fill: var(--lime); stroke: #17191b; stroke-width: 3px; }
+.chart-labels { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; color: #747980; font-size: 9px; }
+.performance-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 12px; padding-top: 14px; border-top: 1px solid #292c2f; }
+.performance-stats div { display: flex; flex-direction: column; gap: 4px; padding-left: 13px; border-left: 1px solid #292c2f; }
+.performance-stats div:first-child { border-left: 0; padding-left: 0; }
+.performance-stats span { color: var(--muted); font-size: 9px; }
+.performance-stats strong { font: 700 14px "Manrope", sans-serif; }
+
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 30px); opacity: 0; pointer-events: none; padding: 12px 18px; border: 1px solid #343934; border-radius: 9px; background: #20251e; color: #dff1a9; font-size: 12px; font-weight: 700; transition: .25s ease; }
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+@media (max-width: 1100px) {
+  .app-shell { grid-template-columns: 78px 1fr; }
+  .sidebar { padding-inline: 10px; }
+  .brand { justify-content: center; margin-inline: 0; }
+  .brand > span:last-child, .nav-item span, .balance-card, .deposit-button span { display: none; }
+  .nav-item { justify-content: center; padding: 0; }
+  .nav-count { display: none; }
+  .deposit-button { justify-content: center; }
+  .content-grid { grid-template-columns: 1fr; }
+  .performance-panel { min-height: 330px; }
+}
+
+@media (max-width: 760px) {
+  .app-shell { display: block; }
+  .sidebar { display: none; }
+  .main-content { padding: 0 16px 24px; }
+  .topbar { height: 82px; }
+  .mobile-menu { display: grid; }
+  .page-title span { display: none; }
+  .page-title h1 { font-size: 21px; }
+  .search-button { display: none; }
+  .summary-row { grid-template-columns: 1fr; gap: 8px; padding: 16px 0; }
+  .summary-card { min-height: 76px; }
+  .content-grid { display: block; }
+  .tips-panel { padding: 16px 12px; }
+  .section-header { align-items: flex-start; }
+  .filter-tabs { max-width: 190px; }
+  .filter-tab { padding-inline: 8px; }
+  .tip-card { grid-template-columns: 48px 1fr 54px 34px; }
+  .tip-details { display: none; }
+  .performance-panel { margin-top: 12px; }
+}
+
+@media (max-width: 480px) {
+  .topbar-actions { gap: 5px; }
+  .notification-button { display: none; }
+  .filter-tabs { width: 178px; }
+  .filter-tab { flex: 1; }
+  .tip-card { grid-template-columns: 43px 1fr 48px 32px; gap: 7px; padding-inline: 8px; }
+  .team strong { max-width: 92px; }
+  .match-time strong { font-size: 11px; }
+  .add-bet { width: 32px; height: 32px; }
+}
