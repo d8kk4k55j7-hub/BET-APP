@@ -9,6 +9,7 @@
     header { text-align: center; padding: 20px 0; }
     h1 { margin: 0; font-size: 40px; font-style: italic; color: #d4af37; text-shadow: 0 0 18px #d4af3788; }
     header p { color: #aaa; letter-spacing: 3px; font-size: 11px; }
+    h2 { color: #d4af37; margin-top: 28px; }
     .stats { display: flex; gap: 8px; margin-bottom: 18px; }
     .stats div { flex: 1; background: #151515; border-radius: 10px; padding: 10px; text-align: center; font-size: 12px; color: #aaa; }
     .stats b { display: block; font-size: 22px; color: #d4af37; }
@@ -23,23 +24,6 @@
     footer { text-align: center; color: #888; font-size: 12px; margin-top: 24px; }
   </style>
 </head>
-<h2 style="color:#d4af37">Upcoming Matches</h2>
-<div id="fixtures">Loading...</div>
-<script>
-  fetch("fixtures.json", { cache: "no-store" })
-    .then(r => r.json())
-    .then(data => {
-      const next = data.matches
-        .filter(m => ["SCHEDULED", "TIMED"].includes(m.status) && new Date(m.utcDate) > new Date())
-        .slice(0, 30);
-      document.getElementById("fixtures").innerHTML = next.map(m => `
-        <div class="ticket">
-          <div class="label">${m.competition.name} • ${new Date(m.utcDate).toLocaleString("en-GB", { timeZone: "Africa/Lagos", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</div>
-          <div class="teams">${m.homeTeam.shortName || "TBD"} vs ${m.awayTeam.shortName || "TBD"}</div>
-        </div>`).join("") || "No upcoming matches right now.";
-    })
-    .catch(() => document.getElementById("fixtures").textContent = "Could not load matches.");
-</script>
 <body>
   <header>
     <h1>TuneeePicks</h1>
@@ -47,15 +31,19 @@
   </header>
   <div class="stats" id="stats"></div>
   <div id="list"></div>
+
+  <h2>Upcoming Matches</h2>
+  <div id="fixtures">Loading...</div>
+
   <footer>🔞 18+ only. No win is guaranteed. Bet responsibly.</footer>
 
-  <script>
+  <script type="module">
     // result must be "Pending", "Won" or "Lost"
     const picks = [
-      { match: "Al nassr vs Al Ahli", date: "23 Dec 2026", pick: "Al nassr to win the final", result: "Pending" },
-      { match: "Hull city vs Liverpool", date: "26 Dec", pick: "Liverpool to win", result: "Pending" },
-      { match: "Newscastle united vs Manchester city", date: "26 dec", pick: "DRAW", result: "Pending"},
-      { match: "Crystal palace vs Arsenal", date: "27 Dec", pick: "Arsenal to win", result: "Pending"},
+      { match: "Al Nassr vs Al Ahli", date: "23 Dec", pick: "Al Nassr to win the final", result: "Pending" },
+      { match: "Hull City vs Liverpool", date: "26 Dec", pick: "Liverpool to win", result: "Pending" },
+      { match: "Newcastle United vs Manchester City", date: "26 Dec", pick: "Draw", result: "Pending" },
+      { match: "Crystal Palace vs Arsenal", date: "27 Dec", pick: "Arsenal to win", result: "Pending" },
     ];
 
     const won = picks.filter(p => p.result === "Won").length;
@@ -76,6 +64,20 @@
           <span class="badge ${p.result}">${p.result}</span>
         </div>
       </div>`).join("");
+
+    fetch("fixtures.json", { cache: "no-store" })
+      .then(r => r.json())
+      .then(data => {
+        const next = data.matches
+          .filter(m => ["SCHEDULED", "TIMED"].includes(m.status) && new Date(m.utcDate) > new Date())
+          .slice(0, 30);
+        document.getElementById("fixtures").innerHTML = next.map(m => `
+          <div class="ticket">
+            <div class="label">${m.competition.name} • ${new Date(m.utcDate).toLocaleString("en-GB", { timeZone: "Africa/Lagos", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</div>
+            <div class="teams">${m.homeTeam.shortName || "TBD"} vs ${m.awayTeam.shortName || "TBD"}</div>
+          </div>`).join("") || "No upcoming matches right now.";
+      })
+      .catch(() => document.getElementById("fixtures").textContent = "Could not load matches.");
   </script>
 </body>
 </html>
